@@ -7,7 +7,7 @@
 
   <groupId>dev.zonely.whiteeffect</groupId>
   <artifactId>ZonelyCore</artifactId>
-  <version>5.1.0</version>
+  <version>5.2.0</version>
   <packaging>jar</packaging>
 
   <properties>

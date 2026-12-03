@@ -13,8 +13,10 @@ import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
+import org.bukkit.event.inventory.ClickType;
 import org.bukkit.event.inventory.InventoryClickEvent;
-import org.bukkit.event.player.PlayerJoinEvent;
+import org.bukkit.event.inventory.InventoryDragEvent;
+import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.InventoryHolder;
 import org.bukkit.inventory.ItemStack;
@@ -51,6 +53,7 @@ public class ProductMenuManager implements Listener {
     private volatile Map<Integer, List<PacketEntry>> packetsByCategoryCache = Collections.emptyMap();
     private final Map<UUID, Double> creditCache = new ConcurrentHashMap<>();
     private final Map<UUID, List<PurchasedItem>> purchaseCache = new ConcurrentHashMap<>();
+    private final Map<UUID, UUID> playerLoads = new HashMap<>();
     private final Map<UUID, FilterSettings> filterByPlayer = new ConcurrentHashMap<>();
 
     private static class FilterSettings {
@@ -401,6 +404,13 @@ public class ProductMenuManager implements Listener {
 
             String sqlPkt = "SELECT id, name, products, price, expiry_at, productsStatus, category_id FROM productpackets WHERE productsStatus = 1";
             Map<Integer, List<PacketEntry>> tempPktMap = new HashMap<>();
+            Map<Integer, String> namesById = new HashMap<>();
+            String packetNamesSql = "SELECT id, name FROM products WHERE EXISTS "
+                    + "(SELECT 1 FROM productpackets WHERE productsStatus = 1)";
+            try (PreparedStatement statement = conn.prepareStatement(packetNamesSql);
+                 ResultSet names = statement.executeQuery()) {
+                while (names.next()) namesById.put(names.getInt("id"), names.getString("name"));
+            }
             try (PreparedStatement psPkt = conn.prepareStatement(sqlPkt);
                  ResultSet rsPkt = psPkt.executeQuery()) {
 
@@ -417,32 +427,10 @@ public class ProductMenuManager implements Listener {
 
                     if (rawProducts != null && !rawProducts.trim().isEmpty()) {
                         try {
-                            List<Integer> idsForQuery = new ArrayList<>();
                             for (StorePurchaseService.Selection selection : StorePurchaseService.bundleSelections(rawProducts)) {
-                                idsForQuery.add(selection.productId);
-                            }
-                            if (!idsForQuery.isEmpty()) {
-                                StringBuilder inClause = new StringBuilder();
-                                for (int i = 0; i < idsForQuery.size(); i++) {
-                                    inClause.append("?");
-                                    if (i < idsForQuery.size() - 1) inClause.append(",");
-                                }
-                                String nameSQL = "SELECT id, name FROM products WHERE id IN (" + inClause + ")";
-                                try (PreparedStatement ps2 = conn.prepareStatement(nameSQL)) {
-                                    for (int i = 0; i < idsForQuery.size(); i++) {
-                                        ps2.setInt(i + 1, idsForQuery.get(i));
-                                    }
-                                    try (ResultSet rs2 = ps2.executeQuery()) {
-                                        Map<Integer, String> idToName = new HashMap<>();
-                                        while (rs2.next()) {
-                                            idToName.put(rs2.getInt("id"), rs2.getString("name"));
-                                        }
-                                        for (Integer pid : idsForQuery) {
-                                            productIds.add(pid);
-                                            productNames.add(idToName.getOrDefault(pid, "Product#" + pid));
-                                        }
-                                    }
-                                }
+                                int id = selection.productId;
+                                productIds.add(id);
+                                productNames.add(namesById.getOrDefault(id, "Product#" + id));
                             }
                         } catch (StorePurchaseService.Rejected je) {
                             plugin.getLogger().fine("Unsupported or invalid PACKET ID " + pktId + ": " + je.getMessage());
@@ -531,166 +519,109 @@ public class ProductMenuManager implements Listener {
     }
 
     @EventHandler
-    public void onPlayerJoin(PlayerJoinEvent e) {
-        refreshPlayerData(e.getPlayer());
+    public void onPlayerQuit(PlayerQuitEvent event) {
+        UUID uuid = event.getPlayer().getUniqueId();
+        playerLoads.remove(uuid);
+        creditCache.remove(uuid);
+        purchaseCache.remove(uuid);
+        filterByPlayer.remove(uuid);
     }
 
     private void refreshPlayerData(Player player) {
-        UUID uuid = player.getUniqueId();
-        final String username = player.getName();
-
-        creditCache.remove(uuid);
-        new BukkitRunnable() {
-            @Override
-            public void run() {
-                double credits = 0.0;
-                Connection conn = null;
-                PreparedStatement ps = null;
-                ResultSet rs = null;
-                int webUserID = -1;
-
-                try {
-                    if (Database.getInstance() == null) return;
-                    conn = Database.getInstance().getConnection();
-                    if (conn == null) return;
-
-                    String creditSQL = "SELECT id, credit FROM userslist WHERE nick = ?";
-                    ps = conn.prepareStatement(creditSQL);
-                    ps.setString(1, username);
-                    rs = ps.executeQuery();
-                    if (rs.next()) {
-                        webUserID = rs.getInt("id");
-                        credits = rs.getDouble("credit");
-                    }
-                    rs.close();
-                    ps.close();
-                } catch (SQLException ignored) {
-                } finally {
-                    try { if (rs != null) rs.close(); } catch (SQLException ignored) {}
-                    try { if (ps != null) ps.close(); } catch (SQLException ignored) {}
-                    try { if (conn != null) conn.close(); } catch (SQLException ignored) {}
-                }
-
-                creditCache.put(uuid, credits);
-
-                if (webUserID > 0) {
-                    Connection conn2 = null;
-                    PreparedStatement ps2 = null;
-                    ResultSet rs2 = null;
-                    List<PurchasedItem> list = new ArrayList<>();
-
-                    try {
-                        conn2 = Database.getInstance().getConnection();
-                        if (conn2 == null) return;
-
-                        String buysSQL = "SELECT pl.productid, pl.minecraft AS orderIndex, pl.created_at " +
-                                "FROM productlicenses pl WHERE pl.userid = ? ORDER BY pl.created_at DESC";
-
-                        ps2 = conn2.prepareStatement(buysSQL);
-                        ps2.setInt(1, webUserID);
-                        rs2 = ps2.executeQuery();
-
-                        while (rs2.next()) {
-                            int productId = rs2.getInt("productid");
-                            int orderIndex = rs2.getInt("orderIndex");
-                            Timestamp ts = rs2.getTimestamp("created_at");
-                            LocalDateTime purchaseDate = ts != null ? ts.toLocalDateTime() : LocalDateTime.now();
-
-                            String pluginData = null;
-                            {
-                                PreparedStatement ps3 = null;
-                                ResultSet rs3 = null;
-                                try {
-                                    String pdataSQL = "SELECT plugin_data FROM products WHERE id = ?";
-                                    ps3 = conn2.prepareStatement(pdataSQL);
-                                    ps3.setInt(1, productId);
-                                    rs3 = ps3.executeQuery();
-                                    if (rs3.next()) {
-                                        pluginData = rs3.getString("plugin_data");
-                                    }
-                                } catch (SQLException ignored) {
-                                } finally {
-                                    try { if (rs3 != null) rs3.close(); } catch (SQLException ignored) {}
-                                    try { if (ps3 != null) ps3.close(); } catch (SQLException ignored) {}
-                                }
-                            }
-
-                            String subName = null;
-                            String zonelyTitle = "";
-                            String zonelyIcon = "";
-                            String subDetails = "";
-
-                            if (pluginData != null && !pluginData.trim().isEmpty()) {
-                                try {
-                                    JSONArray arr = new JSONArray(pluginData);
-                                    for (int i = 0; i < arr.length(); i++) {
-                                        JSONObject obj = arr.getJSONObject(i);
-                                        if (obj.optInt("order", -1) == orderIndex) {
-                                            subName = obj.optString("name", null);
-                                            subDetails = obj.optString("details", "");
-                                            JSONObject zonelyObj = obj.optJSONObject("zonely");
-                                            if (zonelyObj != null) {
-                                                zonelyTitle = zonelyObj.optString("title", "");
-                                                zonelyIcon = zonelyObj.optString("icon", "");
-                                            }
-                                            break;
-                                        }
-                                    }
-                                } catch (JSONException je) {
-                                    plugin.getLogger().log(Level.WARNING,
-                                            "plugin_data JSON parse error (productId=" + productId + "): " + je.getMessage());
-                                }
-                            }
-
-                            if (subName == null) {
-                                PreparedStatement ps4 = null;
-                                ResultSet rs4 = null;
-                                try {
-                                    String nameSQL = "SELECT name, details FROM products WHERE id = ?";
-                                    ps4 = conn2.prepareStatement(nameSQL);
-                                    ps4.setInt(1, productId);
-                                    rs4 = ps4.executeQuery();
-                                    if (rs4.next()) {
-                                        subName = rs4.getString("name");
-                                        subDetails = rs4.getString("details");
-                                    }
-                                } catch (SQLException ignored) {
-                                } finally {
-                                    try { if (rs4 != null) rs4.close(); } catch (SQLException ignored) {}
-                                    try { if (ps4 != null) ps4.close(); } catch (SQLException ignored) {}
-                                }
-                            }
-
-                            if (subName == null) subName = "Unknown Product";
-
-                            String plainDetails = stripHtml(subDetails);
-
-                            PurchasedItem pi = new PurchasedItem(
-                                    productId,
-                                    subName,
-                                    plainDetails,
-                                    "",
-                                    zonelyTitle,
-                                    zonelyIcon,
-                                    purchaseDate);
-                            list.add(pi);
+        UUID playerId = player.getUniqueId();
+        UUID loadId = UUID.randomUUID();
+        playerLoads.put(playerId, loadId);
+        String username = player.getName();
+        Bukkit.getScheduler().runTaskAsynchronously(plugin, () -> {
+            double credits = 0;
+            List<PurchasedItem> purchases = new ArrayList<>();
+            boolean loaded = false;
+            try (Connection connection = Database.getInstance().getConnection()) {
+                if (connection == null) throw new SQLException("Store SQL connection unavailable");
+                int userId = 0;
+                try (PreparedStatement statement = connection.prepareStatement("SELECT id, credit FROM userslist WHERE nick = ? LIMIT 1")) {
+                    statement.setString(1, username);
+                    try (ResultSet account = statement.executeQuery()) {
+                        if (account.next()) {
+                            userId = account.getInt("id");
+                            credits = account.getDouble("credit");
                         }
-                        rs2.close();
-                        ps2.close();
-                    } catch (Exception ignored) {
-                    } finally {
-                        try { if (rs2 != null) rs2.close(); } catch (SQLException ignored) {}
-                        try { if (ps2 != null) ps2.close(); } catch (SQLException ignored) {}
-                        try { if (conn2 != null) conn2.close(); } catch (SQLException ignored) {}
                     }
+                }
+                if (userId > 0) purchases = readPurchases(connection, userId);
+                loaded = true;
+            } catch (SQLException failure) {
+                plugin.getLogger().fine("[Store] Player data refresh failed: " + failure.getClass().getSimpleName());
+            }
+            double balance = credits;
+            List<PurchasedItem> history = purchases;
+            boolean successful = loaded;
+            if (!plugin.isEnabled()) return;
+            Bukkit.getScheduler().runTask(plugin, () -> {
+                if (!playerLoads.remove(playerId, loadId) || !player.isOnline() || !successful) return;
+                creditCache.put(playerId, balance);
+                purchaseCache.put(playerId, history);
+                Inventory open = player.getOpenInventory().getTopInventory();
+                InventoryHolder holder = open.getHolder();
+                if (holder instanceof CategoryHolder || holder instanceof ProductHolder || holder instanceof SubProductHolder
+                        || holder instanceof PurchasedHolder) {
+                    if (open.getItem(49) != null) open.setItem(49, createCreditIcon(player));
+                    if (open.getItem(50) != null) open.setItem(50, createPurchasedIcon(player));
+                }
+            });
+        });
+    }
 
-                    purchaseCache.put(uuid, list);
+    private List<PurchasedItem> readPurchases(Connection connection, int userId) throws SQLException {
+        String sql = "SELECT l.productid, l.minecraft, l.created_at, p.name, p.details, p.plugin_data "
+                + "FROM productlicenses l LEFT JOIN products p ON p.id = l.productid "
+                + "WHERE l.userid = ? ORDER BY l.created_at DESC";
+        List<PurchasedItem> purchases = new ArrayList<>();
+        try (PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setInt(1, userId);
+            try (ResultSet rows = statement.executeQuery()) {
+                while (rows.next()) {
+                    int productId = rows.getInt("productid");
+                    int order = rows.getInt("minecraft");
+                    Timestamp timestamp = rows.getTimestamp("created_at");
+                    String name = rows.getString("name");
+                    String details = rows.getString("details");
+                    String title = "";
+                    String icon = "";
+                    String rawOptions = rows.getString("plugin_data");
+                    if (rawOptions != null && !rawOptions.trim().isEmpty()) {
+                        try {
+                            JSONArray options = new JSONArray(rawOptions);
+                            for (int i = 0; i < options.length(); i++) {
+                                JSONObject option = options.optJSONObject(i);
+                                if (option == null || option.optInt("order", -1) != order) continue;
+                                String optionName = option.optString("name", null);
+                                if (optionName == null) break;
+                                name = optionName;
+                                details = option.optString("details", "");
+                                JSONObject gui = option.optJSONObject("zonely");
+                                if (gui != null) {
+                                    title = gui.optString("title", "");
+                                    icon = gui.optString("icon", "");
+                                }
+                                break;
+                            }
+                        } catch (JSONException failure) {
+                            plugin.getLogger().fine("[Store] Invalid purchase options for product " + productId);
+                        }
+                    }
+                    purchases.add(new PurchasedItem(productId, name == null ? "Unknown Product" : name,
+                            stripHtml(details), "", title, icon,
+                            timestamp == null ? LocalDateTime.now() : timestamp.toLocalDateTime()));
                 }
             }
-        }.runTaskAsynchronously(plugin);
+        }
+        return purchases;
     }
 
     public void openCategoryMenu(Player player, int page) {
+        UUID uuid = player.getUniqueId();
+        if (!purchaseCache.containsKey(uuid) && !playerLoads.containsKey(uuid)) refreshPlayerData(player);
         Profile profile = Profile.getProfile(player.getName());
 
         List<Category> categories = getChildren(0);
@@ -1483,12 +1414,15 @@ private static class FilterHolder implements InventoryHolder {
             if (!plugin.isEnabled()) return;
             Bukkit.getScheduler().runTask(plugin, () -> {
                 if (completed != null) {
-                    creditCache.put(uuid, completed.remaining.doubleValue());
-                    purchaseCache.remove(uuid);
-                    refreshPlayerData(player);
-                    if (player.isOnline()) player.sendMessage(tr(player, "store.product-menu.purchase.queued",
-                            "{prefix}§aPurchased! Delivery is queued for the selected servers and runs when you join them. §7Remaining credits: {credit}",
-                            "prefix", prefixCore, "credit", completed.remaining.toPlainString()));
+                    Player online = Bukkit.getPlayer(uuid);
+                    if (online != null) {
+                        creditCache.put(uuid, completed.remaining.doubleValue());
+                        purchaseCache.remove(uuid);
+                        refreshPlayerData(online);
+                        online.sendMessage(tr(online, "store.product-menu.purchase.queued",
+                                "{prefix}§aPurchased! Delivery is queued for the selected servers and runs when you join them. §7Remaining credits: {credit}",
+                                "prefix", prefixCore, "credit", completed.remaining.toPlainString()));
+                    }
                     Bukkit.getScheduler().runTaskAsynchronously(plugin, this::loadAllStoreDataOnce);
                 } else if (player.isOnline()) player.sendMessage(tr(player, key, "{prefix}§c" + message, "prefix", prefixCore));
             });
@@ -1648,31 +1582,47 @@ private static class FilterHolder implements InventoryHolder {
     }
 
     @EventHandler
-    public void onInventoryClick(InventoryClickEvent e) {
-        if (e.getCurrentItem() == null || e.getCurrentItem().getType() == Material.AIR) return;
+    public void onInventoryClick(InventoryClickEvent event) {
+        Inventory inventory = event.getView().getTopInventory();
+        InventoryHolder holder = inventory.getHolder();
+        if (!isStoreMenu(holder)) return;
+        event.setCancelled(true);
 
-        Inventory inv = e.getInventory();
-        InventoryHolder holder = inv.getHolder();
-        if (!(holder instanceof CategoryHolder)
-                && !(holder instanceof ProductHolder)
-                && !(holder instanceof FilterHolder)
-                && !(holder instanceof SubProductHolder)
-                && !(holder instanceof ConfirmationHolder)
-                && !(holder instanceof PurchasedHolder)) {
-            return;
+        int rawSlot = event.getRawSlot();
+        ClickType click = event.getClick();
+        if (!(event.getWhoClicked() instanceof Player) || rawSlot < 0 || rawSlot >= inventory.getSize()
+                || (click != ClickType.LEFT && click != ClickType.RIGHT)
+                || event.getCurrentItem() == null || event.getCurrentItem().getType() == Material.AIR) return;
+
+        Player player = (Player) event.getWhoClicked();
+        Bukkit.getScheduler().runTask(plugin, () -> {
+            if (player.isOnline() && player.getOpenInventory().getTopInventory() == inventory) {
+                handleMenuClick(player, inventory, holder, rawSlot);
+            }
+        });
+    }
+
+    @EventHandler
+    public void onInventoryDrag(InventoryDragEvent event) {
+        Inventory inventory = event.getView().getTopInventory();
+        if (isStoreMenu(inventory.getHolder()) && event.getRawSlots().stream().anyMatch(slot -> slot < inventory.getSize())) {
+            event.setCancelled(true);
         }
-        Player player = (Player) e.getWhoClicked();
-        e.setCancelled(true);
+    }
 
+    private static boolean isStoreMenu(InventoryHolder holder) {
+        return holder instanceof CategoryHolder || holder instanceof ProductHolder || holder instanceof FilterHolder
+                || holder instanceof SubProductHolder || holder instanceof ConfirmationHolder || holder instanceof PurchasedHolder;
+    }
+
+    private void handleMenuClick(Player player, Inventory inventory, InventoryHolder holder, int rawSlot) {
         if (holder instanceof CategoryHolder) {
             CategoryHolder ch = (CategoryHolder) holder;
-            int rawSlot = e.getRawSlot();
             if (rawSlot == 22 && !ch.isSub && ch.slotToCategory.isEmpty()) {
-                Inventory previous = e.getInventory();
                 Bukkit.getScheduler().runTaskAsynchronously(plugin, () -> {
                     loadAllStoreDataOnce();
                     if (plugin.isEnabled()) Bukkit.getScheduler().runTask(plugin, () -> {
-                        if (player.isOnline() && player.getOpenInventory().getTopInventory() == previous) openCategoryMenu(player, 0);
+                        if (player.isOnline() && player.getOpenInventory().getTopInventory() == inventory) openCategoryMenu(player, 0);
                     });
                 });
                 return;
@@ -1728,7 +1678,6 @@ private static class FilterHolder implements InventoryHolder {
 
         if (holder instanceof ProductHolder) {
             ProductHolder ph = (ProductHolder) holder;
-            int rawSlot = e.getRawSlot();
 
             if (rawSlot == 47) {
                 if (ph.category != null && ph.category.parentId != 0) {
@@ -1781,7 +1730,6 @@ private static class FilterHolder implements InventoryHolder {
             FilterHolder fh = (FilterHolder) holder;
             UUID uuid = player.getUniqueId();
             FilterSettings settings = filterByPlayer.computeIfAbsent(uuid, k -> new FilterSettings());
-            int rawSlot = e.getRawSlot();
 
             if (rawSlot == 10) {
                 settings.popularOnly = !settings.popularOnly;
@@ -1826,7 +1774,6 @@ private static class FilterHolder implements InventoryHolder {
 
         if (holder instanceof SubProductHolder) {
             SubProductHolder sph = (SubProductHolder) holder;
-            int rawSlot = e.getRawSlot();
 
             if (rawSlot == 47) {
                 openProductMenu(player, sph.category, 0);
@@ -1855,7 +1802,6 @@ private static class FilterHolder implements InventoryHolder {
         if (holder instanceof ConfirmationHolder) {
             ConfirmationHolder ch = (ConfirmationHolder) holder;
             PendingPurchase pp = ch.pending;
-            int rawSlot = e.getRawSlot();
 
             if (rawSlot == 11) {
                 player.closeInventory();
@@ -1873,7 +1819,6 @@ private static class FilterHolder implements InventoryHolder {
 
         if (holder instanceof PurchasedHolder) {
             PurchasedHolder ph = (PurchasedHolder) holder;
-            int rawSlot = e.getRawSlot();
 
             if (rawSlot == 47) {
                 openCategoryMenu(player, 0);

@@ -10,6 +10,14 @@ commands:
     description: "Open the Zonely lottery menu."
     usage: "/lottery"
     aliases: [piyango]
+  announcements:
+    description: "Read the latest announcements from the website."
+    usage: "/announcements"
+    aliases: [duyurular]
+  appeals:
+    description: "View your website applications or review pending submissions."
+    usage: "/appeals [review | reply <message>]"
+    aliases: [basvurular]
   store:
     description: "Opens the store menu."
     usage: "/store"
@@ -82,6 +90,9 @@ commands:
     usage: "/friends <subcommand>"
     aliases: [friend, arkadas, "arkada\u015F"]
 permissions:
+  zonely.appeals.review:
+    description: "Read and answer pending website applications."
+    default: op
   zonely.punish:
     default: op
   zonely.punish.menu:

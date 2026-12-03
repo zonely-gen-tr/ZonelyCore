@@ -30,6 +30,7 @@ public class LotteryPlayerRepositoryIntegrationTest {
         String url = System.getenv("ZONELY_LOTTERY_TEST_URL");
         assumeTrue(url != null);
         assertEquals("Only the isolated local test database is supported", LOCAL_URL, url);
+        Class.forName("org.mariadb.jdbc.Driver");
 
         LotteryPlayerRepository players = new LotteryPlayerRepository(this::connect);
         LotteryDrawRepository draw = new LotteryDrawRepository(this::connect);

@@ -52,6 +52,9 @@ Test environment: **Paper 1.20.4 · Java 21 · ProtocolLib 5.4.0 · PlaceholderA
 | `/webprofile` | Open a player profile. |
 | `/store` | Open the store. |
 | `/lottery` | Browse server lotteries, get tickets and view your winnings when the module is enabled. |
+| `/announcements` · `/duyurular` | Read the latest website announcements in a paginated menu. |
+| `/appeals` · `/basvurular` | View the status and replies for your website applications. |
+| `/appeals review` | Read pending applications and approve or reject them. Requires `zonely.appeals.review`. |
 | `/credit [player]` | Check a credit balance. |
 | `/credit set/add/remove <player> <amount>` | Manage credits. |
 | `/creditvoucher <player> <amount>` | Create a credit voucher. |
@@ -80,8 +83,13 @@ NPC types: `web-profile`, `auctions`, `last-credits`, `reports`, `deliveries`, `
 /zc npc spawn web-store store
 /zc npc spawn web-profile profile
 /zc npc spawn tournaments tournaments
+/zc npc spawn lottery piyango
 /zc hologram lastcredits credits
 ```
+
+The lottery NPC opens the same menu as `/lottery` and uses the same setup.
+
+Website menus use the existing Zonely tables in the shared MySQL or MariaDB database. Announcements are public in-game. Applications require ZonelyCore authentication or Minecraft online mode. In the review menu, select a decision and either confirm it immediately or enter a message with `/appeals reply <message>`. The applicant can see the decision and message in their website profile and in `/appeals`. Set `modules.website-content: false` to disable both menus.
 
 <details>
 <summary>Placeholder reference</summary>

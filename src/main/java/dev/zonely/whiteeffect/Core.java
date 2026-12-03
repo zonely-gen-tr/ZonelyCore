@@ -607,6 +607,7 @@ public class Core extends WPlugin {
 
          LobbyNPCManager.init(this);
          dev.zonely.whiteeffect.lottery.LotteryMenu.register(this);
+         dev.zonely.whiteeffect.website.WebsiteMenus.register(this);
          if (this.lastCreditsModuleEnabled && this.lastCreditLeaderboardService != null) {
             LastCreditHologramManager.init(this, this.lastCreditLeaderboardService);
          }

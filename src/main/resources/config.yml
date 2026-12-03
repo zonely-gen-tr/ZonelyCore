@@ -35,6 +35,8 @@ modules:
   launcher-auth: false
   esports: true
   lottery: false
+  # Website announcements and application replies use the same MySQL database as the site.
+  website-content: true
 
 lottery:
   # Optional full URL for the {url} placeholder in Discord messages.

@@ -1,5 +1,12 @@
 # Değişiklik geçmişi
 
+## 5.2.0 — 3 December 2026
+
+- Read recent website announcements and application replies in-game.
+- Review pending website applications in-game and save decisions and replies to the site.
+- Batch store catalog name lookups and load purchase history only when the player opens the store.
+- Handle store inventory transfers and menu transitions safely.
+
 ## 5.1.0 — 3 December 2026
 
 - Added the opt-in `/lottery` menu with server selection, live countdowns, ticket confirmation, credits and personal results.
