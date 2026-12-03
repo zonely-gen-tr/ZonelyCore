@@ -19,6 +19,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashMap;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -36,6 +37,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.inventory.InventoryClickEvent;
+import org.bukkit.event.inventory.InventoryCloseEvent;
 import org.bukkit.event.inventory.InventoryDragEvent;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.InventoryHolder;
@@ -55,6 +57,7 @@ public final class LotteryMenu implements CommandExecutor, Listener {
     private final Core plugin;
     private final LotteryPlayerRepository lottery;
     private final StoreDeliveryRepository servers;
+    private final Map<UUID, Holder> timedMenus = new HashMap<>();
 
     private LotteryMenu(Core plugin) {
         this.plugin = plugin;
@@ -69,6 +72,7 @@ public final class LotteryMenu implements CommandExecutor, Listener {
         LotteryMenu menu = new LotteryMenu(plugin);
         command.setExecutor(menu);
         Bukkit.getPluginManager().registerEvents(menu, plugin);
+        Bukkit.getScheduler().runTaskTimer(plugin, menu::refreshCountdowns, 20L, 20L);
         LotteryWorker.register(plugin);
     }
 
@@ -131,7 +135,7 @@ public final class LotteryMenu implements CommandExecutor, Listener {
                 lore.add("");
                 lore.add(action(p, "open-list", "&eClick to view details."));
                 items.add(new Choice("CHEST", "&6" + plain(round.title), null,
-                        viewer -> choose(viewer, session, server, title, round), lore.toArray(new String[0])));
+                        viewer -> choose(viewer, session, server, title, round), round.endsAt, lore.toArray(new String[0])));
             }
             show(p, session, title, items, 0, back);
         });
@@ -143,15 +147,16 @@ public final class LotteryMenu implements CommandExecutor, Listener {
         Inventory inventory = inventory(player, holder, "&6" + plain(round.title));
         List<String> lore = details(player, round);
         for (String prize : round.prizes) lore.add(text(player, "prize-label", "&7Prize") + " &a" + plain(prize));
-        put(inventory, 13, new Choice("CHEST", "&6" + plain(round.title), null, null, lore.toArray(new String[0])));
+        put(inventory, 13, new Choice("CHEST", "&6" + plain(round.title), null, null, round.endsAt, lore.toArray(new String[0])));
         if (round.free) put(inventory, 29, new Choice("PAPER", text(player, "free", "&aFree ticket"), null,
-                p -> confirm(p, session, server, serverTitle, round, false), "", action(player, "review", "&eClick to continue.")));
+                p -> confirm(p, session, server, serverTitle, round, false), round.endsAt,
+                "", endsAt(player, round.endsAt), action(player, "review", "&eClick to continue.")));
         if (round.paid) put(inventory, round.free ? 33 : 31, new Choice("GOLD_INGOT", text(player, "paid", "&6Paid ticket"), null,
-                p -> confirm(p, session, server, serverTitle, round, true), "",
+                p -> confirm(p, session, server, serverTitle, round, true), round.endsAt, "", endsAt(player, round.endsAt),
                 price(player, round.price), action(player, "review", "&eClick to continue.")));
         if (!round.paid && !round.free) status(inventory, player, "closed", "&cTicket sales are closed.", "BARRIER");
         footer(player, holder, session, back);
-        player.openInventory(inventory);
+        open(player, holder);
     }
 
     private void confirm(Player player, Session session, int server, String serverTitle,
@@ -161,8 +166,9 @@ public final class LotteryMenu implements CommandExecutor, Listener {
         Inventory inventory = inventory(player, holder, text(player, "confirm", "&eConfirm ticket"));
         UUID request = UUID.randomUUID();
         String amount = price(player, paid ? round.price : 0);
-        put(inventory, 13, new Choice("PAPER", "&6" + plain(round.title), null, null, "", amount));
-        put(inventory, STATUS, new Choice("EMERALD", text(player, "join", "&aJoin lottery"), null, p -> {
+        String deadline = endsAt(player, round.endsAt);
+        put(inventory, 13, new Choice("PAPER", "&6" + plain(round.title), null, null, round.endsAt, "", deadline, amount));
+        holder.confirmation = new Choice("EMERALD", text(player, "join", "&aJoin lottery"), null, p -> {
             holder.busy = true;
             put(inventory, STATUS, new Choice("PAPER", text(p, "loading", "&7Loading…"), null, null));
             String website = plugin.getConfig().getString("lottery.web-url", "");
@@ -171,9 +177,10 @@ public final class LotteryMenu implements CommandExecutor, Listener {
                 session.balance = receipt.balance;
                 received(viewer, session, back, receipt.number);
             });
-        }, "", amount, action(player, "confirm", "&eConfirm ticket")));
+        }, round.endsAt, "", deadline, amount, action(player, "confirm", "&eConfirm ticket"));
+        put(inventory, STATUS, holder.confirmation);
         footer(player, holder, session, back);
-        player.openInventory(inventory);
+        open(player, holder);
     }
 
     private void received(Player player, Session session, Consumer<Player> back, long number) {
@@ -202,7 +209,7 @@ public final class LotteryMenu implements CommandExecutor, Listener {
     }
 
     private List<String> details(Player player, LotteryPlayerRepository.Round round) {
-        return new ArrayList<>(Arrays.asList("", date(player, round.endsAt),
+        return new ArrayList<>(Arrays.asList("", endsAt(player, round.endsAt),
                 text(player, "winner-count", "&7Winners: &e{count}", "count", round.winners),
                 text(player, "limit", "&7Tickets per player: &e{count}", "count", round.limit)));
     }
@@ -220,7 +227,36 @@ public final class LotteryMenu implements CommandExecutor, Listener {
                 p -> show(p, session, title, items, page - 1, back)));
         if (offset + PAGE_SIZE < items.size()) put(inventory, NEXT, new Choice("ARROW", text(player, "next", "&eNext"), null,
                 p -> show(p, session, title, items, page + 1, back)));
-        player.openInventory(inventory);
+        open(player, holder);
+    }
+
+    private void open(Player player, Holder holder) {
+        player.openInventory(holder.inventory);
+        if (!holder.timedChoices.isEmpty() && player.getOpenInventory().getTopInventory().getHolder() == holder) {
+            timedMenus.put(holder.owner, holder);
+        }
+    }
+
+    private void refreshCountdowns() {
+        long now = Instant.now().getEpochSecond();
+        Iterator<Holder> menus = timedMenus.values().iterator();
+        while (menus.hasNext()) {
+            Holder holder = menus.next();
+            Player player = Bukkit.getPlayer(holder.owner);
+            if (player == null || player.getOpenInventory().getTopInventory().getHolder() != holder) {
+                menus.remove();
+                continue;
+            }
+            Iterator<Map.Entry<Integer, Choice>> choices = holder.timedChoices.entrySet().iterator();
+            while (choices.hasNext()) {
+                Map.Entry<Integer, Choice> entry = choices.next();
+                int slot = entry.getKey();
+                Choice choice = entry.getValue();
+                renderChoice(holder, slot, choice, countdown(player, choice.endsAt, now), now);
+                if (choice.endsAt <= now) choices.remove();
+            }
+            if (holder.timedChoices.isEmpty()) menus.remove();
+        }
     }
 
     private Holder placeholder(Player player, Session session, String title, Consumer<Player> back) {
@@ -271,7 +307,7 @@ public final class LotteryMenu implements CommandExecutor, Listener {
         holder.busy = false;
         if (retry == null) status(holder.inventory, player, key, fallback, "BARRIER");
         else put(holder.inventory, STATUS, new Choice("REDSTONE", text(player, key, fallback), null,
-                retry.action, "", action(player, "review", "&eClick to continue.")));
+                retry.action, retry.endsAt, retry.lore));
         player.sendMessage(text(player, key, fallback));
     }
 
@@ -286,20 +322,32 @@ public final class LotteryMenu implements CommandExecutor, Listener {
 
     private void put(Inventory inventory, int slot, Choice choice) {
         Holder holder = (Holder) inventory.getHolder();
-        if (choice.action == null) holder.actions.remove(slot);
+        long now = Instant.now().getEpochSecond();
+        Player player = choice.endsAt > 0 ? Bukkit.getPlayer(holder.owner) : null;
+        if (player != null && choice.endsAt > now) holder.timedChoices.put(slot, choice);
+        else holder.timedChoices.remove(slot);
+        renderChoice(holder, slot, choice, player == null ? null : countdown(player, choice.endsAt, now), now);
+    }
+
+    private void renderChoice(Holder holder, int slot, Choice choice, String countdown, long now) {
+        boolean closed = choice.endsAt > 0 && choice.endsAt <= now;
+        if (choice.action == null || closed) holder.actions.remove(slot);
         else holder.actions.put(slot, choice.action);
-        if (slot == STATUS && choice.action != null) holder.confirmation = choice;
-        ItemStack icon = MaterialResolver.createItemStack(choice.material);
+        ItemStack icon = MaterialResolver.createItemStack(closed && choice.action != null ? "BARRIER" : choice.material);
         if (icon == null) icon = new ItemStack(Material.PAPER);
         ItemMeta meta = icon.getItemMeta();
         if (meta == null) return;
         meta.setDisplayName(color(StoreText.title(choice.name)));
         if (choice.skull != null && meta instanceof SkullMeta) ((SkullMeta) meta).setOwner(choice.skull);
         List<String> lines = new ArrayList<>();
-        for (String line : choice.lore) lines.addAll(StoreText.lore(color(line), ChatColor.GRAY.toString(), 39));
+        for (int i = 0; i < choice.lore.length; i++) {
+            String line = choice.lore[i];
+            if (!closed || !line.startsWith("&8➤ ")) lines.addAll(StoreText.lore(color(line), ChatColor.GRAY.toString(), 39));
+            if (i == 1 && countdown != null) lines.addAll(StoreText.lore(color(countdown), ChatColor.GRAY.toString(), 39));
+        }
         meta.setLore(lines);
         icon.setItemMeta(meta);
-        inventory.setItem(slot, icon);
+        holder.inventory.setItem(slot, icon);
     }
 
     @EventHandler
@@ -314,6 +362,11 @@ public final class LotteryMenu implements CommandExecutor, Listener {
         Player player = (Player) event.getWhoClicked();
         if (!holder.owner.equals(player.getUniqueId()) || !holder.actions.containsKey(slot)) return;
         complete(player, holder, p -> {
+            Choice timed = holder.timedChoices.get(slot);
+            if (timed != null && timed.endsAt <= Instant.now().getEpochSecond()) {
+                put(holder.inventory, slot, timed);
+                return;
+            }
             Consumer<Player> action = holder.actions.get(slot);
             if (!holder.busy && action != null) action.accept(p);
         });
@@ -324,14 +377,49 @@ public final class LotteryMenu implements CommandExecutor, Listener {
         if (event.getView().getTopInventory().getHolder() instanceof Holder) event.setCancelled(true);
     }
 
+    @EventHandler
+    public void close(InventoryCloseEvent event) {
+        InventoryHolder holder = event.getInventory().getHolder();
+        if (holder instanceof Holder) timedMenus.remove(((Holder) holder).owner, holder);
+    }
+
     private static String action(Player player, String key, String fallback) {
         return "&8➤ " + text(player, key, fallback);
     }
 
     private static String date(Player player, long timestamp) {
+        return text(player, "date-label", "&7Date") + " &b" + formatDate(player, timestamp);
+    }
+
+    private static String endsAt(Player player, long timestamp) {
+        return text(player, "ends-at", "&7Ends: &b{date}", "date", formatDate(player, timestamp));
+    }
+
+    private static String formatDate(Player player, long timestamp) {
         DateTimeFormatter formatter = DateTimeFormatter.ofLocalizedDateTime(FormatStyle.SHORT)
                 .withLocale(locale(player)).withZone(LotteryPlayerRepository.ZONE);
-        return text(player, "date-label", "&7Date") + " &b" + formatter.format(Instant.ofEpochSecond(timestamp));
+        return formatter.format(Instant.ofEpochSecond(timestamp));
+    }
+
+    private static String countdown(Player player, long end, long now) {
+        long seconds = secondsRemaining(end, now);
+        if (seconds == 0) return text(player, "closed", "&cTicket sales are closed.");
+        Locale locale = locale(player);
+        String time = clock(seconds, locale);
+        long days = seconds / 86_400L;
+        if (days > 0) {
+            time = text(player, "countdown-days", "{days}d {clock}",
+                    "days", NumberFormat.getIntegerInstance(locale).format(days), "clock", time);
+        }
+        return text(player, "remaining", "&7Remaining: &e{time}", "time", time);
+    }
+
+    static long secondsRemaining(long end, long now) {
+        return end > now ? end - now : 0;
+    }
+
+    static String clock(long seconds, Locale locale) {
+        return String.format(locale, "%02d:%02d:%02d", seconds / 3600 % 24, seconds / 60 % 60, seconds % 60);
     }
 
     private static String price(Player player, long price) {
@@ -378,13 +466,19 @@ public final class LotteryMenu implements CommandExecutor, Listener {
         final String name;
         final String skull;
         final Consumer<Player> action;
+        final long endsAt;
         final String[] lore;
 
         Choice(String material, String name, String skull, Consumer<Player> action, String... lore) {
+            this(material, name, skull, action, 0, lore);
+        }
+
+        Choice(String material, String name, String skull, Consumer<Player> action, long endsAt, String... lore) {
             this.material = material;
             this.name = name;
             this.skull = skull;
             this.action = action;
+            this.endsAt = endsAt;
             this.lore = lore;
         }
     }
@@ -392,6 +486,7 @@ public final class LotteryMenu implements CommandExecutor, Listener {
     private static final class Holder implements InventoryHolder {
         final UUID owner;
         final Map<Integer, Consumer<Player>> actions = new HashMap<>();
+        final Map<Integer, Choice> timedChoices = new HashMap<>();
         Inventory inventory;
         Choice confirmation;
         boolean busy;

@@ -3,7 +3,7 @@
 ## Enter a draw in Minecraft
 
 1. Use `/lottery` and select a server. **All Servers** shows draws with no server restriction.
-2. Open a draw to see its date, number of winners, ticket limit and prizes.
+2. Open a draw to see its closing date, live countdown, number of winners, ticket limit and prizes. Entry closes when the countdown reaches zero, including on a confirmation screen that is already open.
 3. Choose an available ticket type and confirm. The receipt shows your ticket number on your player head.
 
 The center of the bottom row shows your credit balance. **My Tickets** and **My Winnings** show your own records with the draw, ticket number and date. Use **Back** to return to the list.

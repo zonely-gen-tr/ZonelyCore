@@ -47,6 +47,9 @@ languages:
       insufficient: "&cNot enough credits."
       ticket-limit: "&cYou reached the ticket limit."
       free-today: "&cYou already claimed today’s free ticket."
+      ends-at: "&7Ends: &b{date}"
+      remaining: "&7Remaining: &e{time}"
+      countdown-days: "{days}d {clock}"
     meta:
       display-name: '&f&lEnglish'
       description:
@@ -3254,6 +3257,9 @@ languages:
       free-today: "&cDnešní los zdarma jste už získali."
       disabled: "&cLoterie je vypnutá."
       login: "&cPro účast v loterii se přihlaste."
+      ends-at: "&7Končí: &b{date}"
+      remaining: "&7Zbývá: &e{time}"
+      countdown-days: "{days} d {clock}"
     meta:
       display-name: '&f&lCzech'
       description:
@@ -6012,6 +6018,9 @@ languages:
       free-today: "&cDein kostenloses Los für heute hast du schon erhalten."
       disabled: "&cDie Lotterie ist deaktiviert."
       login: "&cMelde dich an, um an der Lotterie teilzunehmen."
+      ends-at: "&7Endet: &b{date}"
+      remaining: "&7Verbleibend: &e{time}"
+      countdown-days: "{days} T {clock}"
     meta:
       display-name: '&f&lGerman'
       description:
@@ -8770,6 +8779,9 @@ languages:
       free-today: "&cYa recibiste el boleto gratis de hoy."
       disabled: "&cLa lotería está desactivada."
       login: "&cInicia sesión para participar."
+      ends-at: "&7Finaliza: &b{date}"
+      remaining: "&7Tiempo restante: &e{time}"
+      countdown-days: "{days} d {clock}"
     meta:
       display-name: '&f&lSpanish'
       description:
@@ -11528,6 +11540,9 @@ languages:
       free-today: "&cTu as déjà reçu ton billet gratuit du jour."
       disabled: "&cLa loterie est désactivée."
       login: "&cConnecte-toi pour participer."
+      ends-at: "&7Fin du tirage: &b{date}"
+      remaining: "&7Temps restant: &e{time}"
+      countdown-days: "{days} j {clock}"
     meta:
       display-name: '&f&lFrench'
       description:
@@ -14286,6 +14301,9 @@ languages:
       free-today: "&cआप आज का मुफ़्त टिकट ले चुके हैं।"
       disabled: "&cलॉटरी बंद है।"
       login: "&cलॉटरी में शामिल होने के लिए साइन इन करें।"
+      ends-at: "&7समाप्ति: &b{date}"
+      remaining: "&7शेष समय: &e{time}"
+      countdown-days: "{days} दिन {clock}"
     meta:
       display-name: '&f&lHindi'
       description:
@@ -16982,6 +17000,9 @@ languages:
       free-today: "&cA mai ingyenes jegyedet már átvetted."
       disabled: "&cA sorsolás ki van kapcsolva."
       login: "&cJelentkezz be a részvételhez."
+      ends-at: "&7Befejezés: &b{date}"
+      remaining: "&7Hátralévő idő: &e{time}"
+      countdown-days: "{days} nap {clock}"
     meta:
       display-name: '&f&lHungarian'
       description:
@@ -19740,6 +19761,9 @@ languages:
       free-today: "&cHai già ricevuto il biglietto gratuito di oggi."
       disabled: "&cLa lotteria è disattivata."
       login: "&cAccedi per partecipare."
+      ends-at: "&7Termina: &b{date}"
+      remaining: "&7Tempo rimanente: &e{time}"
+      countdown-days: "{days} g {clock}"
     meta:
       display-name: '&f&lItalian'
       description:
@@ -22436,6 +22460,9 @@ languages:
       free-today: "&c今日の無料チケットは取得済みです。"
       disabled: "&c抽選は無効です。"
       login: "&c抽選に参加するにはログインしてください。"
+      ends-at: "&7終了日時: &b{date}"
+      remaining: "&7残り時間: &e{time}"
+      countdown-days: "{days}日 {clock}"
     meta:
       display-name: '&f&lJapanese'
       description:
@@ -25194,6 +25221,9 @@ languages:
       free-today: "&cDu har allerede hentet dagens gratislodd."
       disabled: "&cLotteriet er deaktivert."
       login: "&cLogg inn for å delta."
+      ends-at: "&7Slutter: &b{date}"
+      remaining: "&7Tid igjen: &e{time}"
+      countdown-days: "{days} d {clock}"
     meta:
       display-name: '&f&lNorwegian'
       description:
@@ -27952,6 +27982,9 @@ languages:
       free-today: "&cJe hebt het gratis lot van vandaag al opgehaald."
       disabled: "&cDe loterij is uitgeschakeld."
       login: "&cLog in om mee te doen."
+      ends-at: "&7Eindigt: &b{date}"
+      remaining: "&7Resterende tijd: &e{time}"
+      countdown-days: "{days} d {clock}"
     meta:
       display-name: '&f&lDutch'
       description:
@@ -30710,6 +30743,9 @@ languages:
       free-today: "&cDzisiejszy darmowy los został już odebrany."
       disabled: "&cLoteria jest wyłączona."
       login: "&cZaloguj się, aby wziąć udział."
+      ends-at: "&7Koniec: &b{date}"
+      remaining: "&7Pozostały czas: &e{time}"
+      countdown-days: "{days} d {clock}"
     meta:
       display-name: '&f&lPolish'
       description:
@@ -33468,6 +33504,9 @@ languages:
       free-today: "&cVocê já resgatou o bilhete grátis de hoje."
       disabled: "&cA loteria está desativada."
       login: "&cEntre na sua conta para participar."
+      ends-at: "&7Encerra: &b{date}"
+      remaining: "&7Tempo restante: &e{time}"
+      countdown-days: "{days} d {clock}"
     meta:
       display-name: '&f&lPortuguese (BR)'
       description:
@@ -36226,6 +36265,9 @@ languages:
       free-today: "&cAi revendicat deja biletul gratuit de azi."
       disabled: "&cLoteria este dezactivată."
       login: "&cConectează-te pentru a participa."
+      ends-at: "&7Se încheie: &b{date}"
+      remaining: "&7Timp rămas: &e{time}"
+      countdown-days: "{days} z {clock}"
     meta:
       display-name: '&f&lRomanian'
       description:
@@ -38984,6 +39026,9 @@ languages:
       free-today: "&cВы уже получили бесплатный билет за сегодня."
       disabled: "&cЛотерея отключена."
       login: "&cВойдите в аккаунт, чтобы участвовать."
+      ends-at: "&7Окончание: &b{date}"
+      remaining: "&7Осталось: &e{time}"
+      countdown-days: "{days} д {clock}"
     meta:
       display-name: '&f&lRussian'
       description:
@@ -41742,6 +41787,9 @@ languages:
       free-today: "&cDu har redan hämtat dagens gratislott."
       disabled: "&cLotteriet är inaktiverat."
       login: "&cLogga in för att delta."
+      ends-at: "&7Slutar: &b{date}"
+      remaining: "&7Tid kvar: &e{time}"
+      countdown-days: "{days} d {clock}"
     meta:
       display-name: '&f&lSwedish'
       description:
@@ -44500,6 +44548,9 @@ languages:
       insufficient: "&cKredin yetersiz."
       ticket-limit: "&cBilet limitine ulaştın."
       free-today: "&cBugünkü ücretsiz biletini aldın."
+      ends-at: "&7Bitiş tarihi: &b{date}"
+      remaining: "&7Kalan süre: &e{time}"
+      countdown-days: "{days} gün {clock}"
     meta:
       display-name: '&f&lTurkish'
       description:
@@ -47700,6 +47751,9 @@ languages:
       free-today: "&cBạn đã nhận vé miễn phí hôm nay."
       disabled: "&cXổ số đã bị tắt."
       login: "&cHãy đăng nhập để tham gia."
+      ends-at: "&7Kết thúc: &b{date}"
+      remaining: "&7Thời gian còn lại: &e{time}"
+      countdown-days: "{days} ngày {clock}"
     meta:
       display-name: '&f&lVietnamese'
       description:
@@ -50458,6 +50512,9 @@ languages:
       free-today: "&c你已领取今天的免费彩票。"
       disabled: "&c抽奖已停用。"
       login: "&c请登录后参加抽奖。"
+      ends-at: "&7结束时间: &b{date}"
+      remaining: "&7剩余时间: &e{time}"
+      countdown-days: "{days} 天 {clock}"
     meta:
       display-name: '&f&lChinese (Simplified)'
       description:

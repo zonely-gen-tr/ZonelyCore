@@ -38,7 +38,7 @@ Kredi yükleyen oyuncular menüden görüntülenebilir. Son işlemler ile günl�
 
 **Piyango**
 
-`/lottery` veya `/piyango` ile sunucu seçin. Açık piyangonun tarihini, kazanan sayısını, bilet sınırını ve ödüllerini inceleyin. Ücretsiz veya ücretli bileti seçip envanterde onaylayın. Alt sırada kredi bakiyesi, **Biletlerim**, **Kazandıklarım** ve **Geri** bulunur. Kendi biletleriniz ve kazandığınız çekilişler, bilet numarası ve tarih bilgisiyle oyuncu kafalarında gösterilir.
+`/lottery` veya `/piyango` ile sunucu seçin. Açık piyangonun bitiş tarihini, canlı geri sayımını, kazanan sayısını, bilet sınırını ve ödüllerini inceleyin. Ücretsiz veya ücretli bileti seçip envanterde onaylayın. Geri sayım sıfıra indiğinde açık onay ekranında da bilet alımı kapanır. Alt sırada kredi bakiyesi, **Biletlerim**, **Kazandıklarım** ve **Geri** bulunur. Kendi biletleriniz ve kazandığınız çekilişler, bilet numarası ve tarih bilgisiyle oyuncu kafalarında gösterilir.
 
 Uyumlu site modülü, eklentiyle aynı MariaDB/MySQL veritabanında [piyango tablolarını](../src/main/resources/lottery-schema.sql) kullanır. Tablolar kurulduktan ve sitedeki **Çeşitli → Piyango** yönetimi açıldıktan sonra `modules.lottery` ve `lottery.shared-database` ayarlarını etkinleştirin. Mevcut `web-token` Minecraft sunucusunu paneldeki sunucuyla eşleştirir. Oyuncu, ZonelyCore üzerinden giriş yapmış veya Minecraft tarafından doğrulanmış bir oturum kullanmalı ve oyun adına bağlı bir site hesabına sahip olmalıdır.
 
