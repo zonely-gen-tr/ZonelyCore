@@ -7,15 +7,21 @@ import xml.etree.ElementTree as ET
 root = Path(__file__).resolve().parent.parent
 paths = subprocess.check_output(["git", "ls-files", "-z"], cwd=root).decode().split("\0")
 blocked = []
+public_schema = "src/main/resources/lottery-schema.sql"
 for path in filter(None, paths):
     parts = Path(path).parts
     if any(part in {"node_modules", "target", "dist", ".idea", ".codex-fix-work", "Web"} for part in parts):
         blocked.append(path)
-    if Path(path).suffix.lower() in {".jar", ".class", ".zip", ".7z", ".sql", ".log"}:
+    if path != public_schema and Path(path).suffix.lower() in {".jar", ".class", ".zip", ".7z", ".sql", ".log"}:
         blocked.append(path)
     if Path(path).name.startswith(".env") and Path(path).name != ".env.example":
         blocked.append(path)
 assert not blocked, "Private/build files must not be tracked: " + ", ".join(blocked)
+schema = root / public_schema
+if schema.exists():
+    for statement in schema.read_text(encoding="utf-8").split(";"):
+        if statement.strip():
+            assert re.match(r"\s*CREATE TABLE IF NOT EXISTS zonely_lottery_\w+\s*\(", statement), "Lottery schema should only define tables"
 
 pom = ET.parse(root / "pom.xml").getroot()
 version = pom.find("{http://maven.apache.org/POM/4.0.0}version").text

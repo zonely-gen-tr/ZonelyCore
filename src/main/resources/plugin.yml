@@ -6,6 +6,10 @@ depend: [ProtocolLib, PlaceholderAPI]
 api-version: 1.13
 main: dev.zonely.whiteeffect.Core
 commands:
+  lottery:
+    description: "Open the Zonely lottery menu."
+    usage: "/lottery"
+    aliases: [piyango]
   store:
     description: "Opens the store menu."
     usage: "/store"

@@ -19,6 +19,12 @@ Connect your Minecraft server to your Zonely website and manage your store, acco
 
 New installations default to English (`en_US`). Configure languages and messages in `languages.yml`.
 
+## Lottery
+
+Use `/lottery` to choose a server, view open draws and confirm a ticket in Minecraft. The bottom row has the credit balance, My Tickets, My Winnings and Back. Tickets and winnings show their ticket number and date on player heads.
+
+The lottery requires a compatible Zonely website module and the shared lottery database. Paid tickets use the same account balance as the web store. See the [lottery setup and rules](docs/LOTTERY.md).
+
 ## Installation
 
 Requirements: the Zonely web panel, MySQL/MariaDB, ProtocolLib and PlaceholderAPI.
@@ -45,6 +51,7 @@ Test environment: **Paper 1.20.4 · Java 21 · ProtocolLib 5.4.0 · PlaceholderA
 | `/zc hologram lastcredits [id]` | Create a recent-credit hologram. |
 | `/webprofile` | Open a player profile. |
 | `/store` · `/magaza` · `/zonelystore` | Open the store. |
+| `/lottery` · `/piyango` | Browse server lotteries, get tickets and view your winnings when the module is enabled. |
 | `/credit [player]` | Check a credit balance. |
 | `/credit set/add/remove <player> <amount>` | Manage credits. |
 | `/creditvoucher <player> <amount>` | Create a credit voucher. |
@@ -67,7 +74,7 @@ Test environment: **Paper 1.20.4 · Java 21 · ProtocolLib 5.4.0 · PlaceholderA
 | `/passwordreset` | Password reset. |
 | `/2fa <setup\|confirm\|cancel\|disable\|code\|recovery>` | Two-factor authentication. |
 
-NPC types: `web-profile`, `auctions`, `last-credits`, `reports`, `deliveries`, `web-store`, `supports`, `tournaments`.
+NPC types: `web-profile`, `auctions`, `last-credits`, `reports`, `deliveries`, `web-store`, `supports`, `tournaments`, `lottery`.
 
 ```text
 /zc npc spawn web-store store

@@ -13,6 +13,40 @@
 default: en_US
 languages:
   en_US:
+    lottery:
+      menu: '&eLottery'
+      free: '&aFree ticket'
+      paid: '&6Paid ticket'
+      tickets: '&bMy tickets'
+      disabled: '&cThe lottery is disabled.'
+      login: '&cSign in to use the lottery.'
+      previous: '&ePrevious'
+      next: '&eNext'
+      loading: '&7Loading…'
+      empty: '&7No records yet.'
+      ticket-label: '&7Ticket'
+      prize-label: '&7Prize'
+      open-list: '&eOpen list'
+      feed-error: '&cCould not load the list.'
+      date-label: '&7Date'
+      winners: "&6My winnings"
+      back: "&eBack"
+      all-servers: "&eAll servers"
+      open-server: "&eClick to view lotteries."
+      review: "&eClick to continue."
+      confirm: "&eConfirm ticket"
+      join: "&aJoin lottery"
+      received: "&aTicket received"
+      winner-count: "&7Winners: &e{count}"
+      limit: "&7Tickets per player: &e{count}"
+      price: "&7Price: &6{amount}"
+      not-ready: "&cThe lottery is unavailable."
+      account-missing: "&cWebsite account could not be found."
+      closed: "&cTicket sales are closed."
+      price-changed: "&cThe ticket price changed. Open the lottery again."
+      insufficient: "&cNot enough credits."
+      ticket-limit: "&cYou reached the ticket limit."
+      free-today: "&cYou already claimed today’s free ticket."
     meta:
       display-name: '&f&lEnglish'
       description:
@@ -3186,6 +3220,40 @@ languages:
             role: '&7Role: &f{role}'
           title: '&8Members - {name}'
   cs_CZ:
+    lottery:
+      menu: '&eLoterie'
+      free: '&aBezplatný los'
+      paid: '&6Placený los'
+      tickets: '&bMoje losy'
+      previous: '&ePředchozí'
+      next: '&eDalší'
+      loading: '&7Načítání…'
+      empty: '&7Zatím žádné záznamy.'
+      ticket-label: '&7Los'
+      prize-label: '&7Výhra'
+      open-list: '&eOtevřít seznam'
+      feed-error: '&cSeznam se nepodařilo načíst.'
+      date-label: '&7Datum'
+      winners: "&6Moje výhry"
+      back: "&eZpět"
+      all-servers: "&eVšechny servery"
+      open-server: "&eKliknutím zobrazíte loterie."
+      review: "&eKliknutím pokračujte."
+      confirm: "&ePotvrdit los"
+      join: "&aZapojit se do loterie"
+      received: "&aLos získán"
+      winner-count: "&7Počet výherců: &e{count}"
+      limit: "&7Losy na hráče: &e{count}"
+      price: "&7Cena: &6{amount}"
+      not-ready: "&cLoterie není dostupná."
+      account-missing: "&cÚčet na webu se nepodařilo najít."
+      closed: "&cProdej losů skončil."
+      price-changed: "&cCena losu se změnila. Otevřete loterii znovu."
+      insufficient: "&cNedostatek kreditů."
+      ticket-limit: "&cDosáhli jste limitu losů."
+      free-today: "&cDnešní los zdarma jste už získali."
+      disabled: "&cLoterie je vypnutá."
+      login: "&cPro účast v loterii se přihlaste."
     meta:
       display-name: '&f&lCzech'
       description:
@@ -5910,6 +5978,40 @@ languages:
             role: '&7Role: &f{role}'
           title: '&8Členové – {name}'
   de_DE:
+    lottery:
+      menu: '&eLotterie'
+      free: '&aKostenloses Los'
+      paid: '&6Kostenpflichtiges Los'
+      tickets: '&bMeine Lose'
+      previous: '&eZurück'
+      next: '&eWeiter'
+      loading: '&7Wird geladen…'
+      empty: '&7Noch keine Einträge.'
+      ticket-label: '&7Los'
+      prize-label: '&7Preis'
+      open-list: '&eListe öffnen'
+      feed-error: '&cDie Liste konnte nicht geladen werden.'
+      date-label: '&7Datum'
+      winners: "&6Meine Gewinne"
+      back: "&eZurück"
+      all-servers: "&eAlle Server"
+      open-server: "&eKlicke, um die Lotterien anzuzeigen."
+      review: "&eKlicke, um fortzufahren."
+      confirm: "&eLos bestätigen"
+      join: "&aAn Lotterie teilnehmen"
+      received: "&aLos erhalten"
+      winner-count: "&7Gewinner: &e{count}"
+      limit: "&7Lose pro Spieler: &e{count}"
+      price: "&7Preis: &6{amount}"
+      not-ready: "&cDie Lotterie ist gerade nicht verfügbar."
+      account-missing: "&cDein Website-Konto wurde nicht gefunden."
+      closed: "&cDer Losverkauf ist beendet."
+      price-changed: "&cDer Lospreis hat sich geändert. Öffne die Lotterie erneut."
+      insufficient: "&cNicht genug Guthaben."
+      ticket-limit: "&cDu hast das Loslimit erreicht."
+      free-today: "&cDein kostenloses Los für heute hast du schon erhalten."
+      disabled: "&cDie Lotterie ist deaktiviert."
+      login: "&cMelde dich an, um an der Lotterie teilzunehmen."
     meta:
       display-name: '&f&lGerman'
       description:
@@ -8634,6 +8736,40 @@ languages:
             role: '&7Rolle: &f{role}'
           title: '&8Mitglieder – {name}'
   es_ES:
+    lottery:
+      menu: '&eLotería'
+      free: '&aBoleto gratuito'
+      paid: '&6Boleto de pago'
+      tickets: '&bMis boletos'
+      previous: '&eAnterior'
+      next: '&eSiguiente'
+      loading: '&7Cargando…'
+      empty: '&7Aún no hay registros.'
+      ticket-label: '&7Boleto'
+      prize-label: '&7Premio'
+      open-list: '&eAbrir lista'
+      feed-error: '&cNo se pudo cargar la lista.'
+      date-label: '&7Fecha'
+      winners: "&6Mis premios"
+      back: "&eVolver"
+      all-servers: "&eTodos los servidores"
+      open-server: "&eHaz clic para ver las loterías."
+      review: "&eHaz clic para continuar."
+      confirm: "&eConfirmar boleto"
+      join: "&aParticipar en la lotería"
+      received: "&aBoleto recibido"
+      winner-count: "&7Ganadores: &e{count}"
+      limit: "&7Boletos por jugador: &e{count}"
+      price: "&7Precio: &6{amount}"
+      not-ready: "&cLa lotería no está disponible."
+      account-missing: "&cNo se encontró tu cuenta del sitio."
+      closed: "&cLa venta de boletos ha terminado."
+      price-changed: "&cEl precio cambió. Vuelve a abrir la lotería."
+      insufficient: "&cNo tienes créditos suficientes."
+      ticket-limit: "&cAlcanzaste el límite de boletos."
+      free-today: "&cYa recibiste el boleto gratis de hoy."
+      disabled: "&cLa lotería está desactivada."
+      login: "&cInicia sesión para participar."
     meta:
       display-name: '&f&lSpanish'
       description:
@@ -11358,6 +11494,40 @@ languages:
             role: '&7Rol: &f{role}'
           title: '&8Miembros - {name}'
   fr_FR:
+    lottery:
+      menu: '&eLoterie'
+      free: '&aBillet gratuit'
+      paid: '&6Billet payant'
+      tickets: '&bMes billets'
+      previous: '&ePrécédent'
+      next: '&eSuivant'
+      loading: '&7Chargement…'
+      empty: '&7Aucun résultat pour le moment.'
+      ticket-label: '&7Ticket'
+      prize-label: '&7Récompense'
+      open-list: '&eOuvrir la liste'
+      feed-error: '&cImpossible de charger la liste.'
+      date-label: '&7Rendez-Vous'
+      winners: "&6Mes gains"
+      back: "&eRetour"
+      all-servers: "&eTous les serveurs"
+      open-server: "&eClique pour voir les loteries."
+      review: "&eClique pour continuer."
+      confirm: "&eConfirmer le billet"
+      join: "&aParticiper à la loterie"
+      received: "&aBillet reçu"
+      winner-count: "&7Gagnants: &e{count}"
+      limit: "&7Billets par joueur: &e{count}"
+      price: "&7Prix: &6{amount}"
+      not-ready: "&cLa loterie est indisponible."
+      account-missing: "&cTon compte sur le site est introuvable."
+      closed: "&cLa vente de billets est terminée."
+      price-changed: "&cLe prix du billet a changé. Rouvre la loterie."
+      insufficient: "&cCrédits insuffisants."
+      ticket-limit: "&cTu as atteint la limite de billets."
+      free-today: "&cTu as déjà reçu ton billet gratuit du jour."
+      disabled: "&cLa loterie est désactivée."
+      login: "&cConnecte-toi pour participer."
     meta:
       display-name: '&f&lFrench'
       description:
@@ -14082,6 +14252,40 @@ languages:
             role: '&7Rôle : &f{role}'
           title: '&8Membres - {name}'
   hi_IN:
+    lottery:
+      menu: '&eलॉटरी'
+      free: '&aमुफ़्त टिकट'
+      paid: '&6सशुल्क टिकट'
+      tickets: '&bमेरे टिकट'
+      previous: '&eपिछला'
+      next: '&eअगला'
+      loading: '&7लोड हो रहा है…'
+      empty: '&7अभी कोई रिकॉर्ड नहीं है।'
+      ticket-label: '&7टिकट'
+      prize-label: '&7पुरस्कार'
+      open-list: '&eसूची खोलें'
+      feed-error: '&cसूची लोड नहीं हो सकी।'
+      date-label: '&7दिनांक'
+      winners: "&6मेरे पुरस्कार"
+      back: "&eवापस"
+      all-servers: "&eसभी सर्वर"
+      open-server: "&eलॉटरी देखने के लिए क्लिक करें।"
+      review: "&eआगे बढ़ने के लिए क्लिक करें।"
+      confirm: "&eटिकट की पुष्टि करें"
+      join: "&aलॉटरी में शामिल हों"
+      received: "&aटिकट मिल गया"
+      winner-count: "&7विजेता: &e{count}"
+      limit: "&7प्रति खिलाड़ी टिकट: &e{count}"
+      price: "&7कीमत: &6{amount}"
+      not-ready: "&cलॉटरी अभी उपलब्ध नहीं है।"
+      account-missing: "&cवेबसाइट खाता नहीं मिला।"
+      closed: "&cटिकटों की बिक्री बंद है।"
+      price-changed: "&cटिकट की कीमत बदल गई है। लॉटरी दोबारा खोलें।"
+      insufficient: "&cपर्याप्त क्रेडिट नहीं हैं।"
+      ticket-limit: "&cआप टिकट सीमा तक पहुँच गए हैं।"
+      free-today: "&cआप आज का मुफ़्त टिकट ले चुके हैं।"
+      disabled: "&cलॉटरी बंद है।"
+      login: "&cलॉटरी में शामिल होने के लिए साइन इन करें।"
     meta:
       display-name: '&f&lHindi'
       description:
@@ -16744,6 +16948,40 @@ languages:
             role: '&7भूमिका: &f{role}'
           title: '&8सदस्य - {name}'
   hu_HU:
+    lottery:
+      menu: '&eSorsolás'
+      free: '&aIngyenes jegy'
+      paid: '&6Fizetős jegy'
+      tickets: '&bJegyeim'
+      previous: '&eElőző'
+      next: '&eKövetkező'
+      loading: '&7Betöltés…'
+      empty: '&7Még nincs bejegyzés.'
+      ticket-label: '&7Jegy'
+      prize-label: '&7Nyeremény'
+      open-list: '&eLista megnyitása'
+      feed-error: '&cA lista nem tölthető be.'
+      date-label: '&7Dátum'
+      winners: "&6Nyereményeim"
+      back: "&eVissza"
+      all-servers: "&eÖsszes szerver"
+      open-server: "&eKattints a sorsolások megtekintéséhez."
+      review: "&eKattints a folytatáshoz."
+      confirm: "&eJegy megerősítése"
+      join: "&aRészvétel a sorsoláson"
+      received: "&aJegy átvéve"
+      winner-count: "&7Nyertesek: &e{count}"
+      limit: "&7Jegyek játékosonként: &e{count}"
+      price: "&7Ár: &6{amount}"
+      not-ready: "&cA sorsolás jelenleg nem érhető el."
+      account-missing: "&cA webes fiók nem található."
+      closed: "&cA jegyértékesítés lezárult."
+      price-changed: "&cA jegy ára megváltozott. Nyisd meg újra a sorsolást."
+      insufficient: "&cNincs elég kredited."
+      ticket-limit: "&cElérted a jegylimitet."
+      free-today: "&cA mai ingyenes jegyedet már átvetted."
+      disabled: "&cA sorsolás ki van kapcsolva."
+      login: "&cJelentkezz be a részvételhez."
     meta:
       display-name: '&f&lHungarian'
       description:
@@ -19468,6 +19706,40 @@ languages:
             role: '&7Szerep: &f{role}'
           title: '&8Tagok – {name}'
   it_IT:
+    lottery:
+      menu: '&eLotteria'
+      free: '&aBiglietto gratuito'
+      paid: '&6Biglietto a pagamento'
+      tickets: '&bI miei biglietti'
+      previous: '&ePrecedente'
+      next: '&eSuccessivo'
+      loading: '&7Caricamento…'
+      empty: '&7Ancora nessun record.'
+      ticket-label: '&7Biglietto'
+      prize-label: '&7Premio'
+      open-list: '&eApri elenco'
+      feed-error: '&cImpossibile caricare l’elenco.'
+      date-label: '&7Data'
+      winners: "&6Le mie vincite"
+      back: "&eIndietro"
+      all-servers: "&eTutti i server"
+      open-server: "&eClicca per vedere le lotterie."
+      review: "&eClicca per continuare."
+      confirm: "&eConferma biglietto"
+      join: "&aPartecipa alla lotteria"
+      received: "&aBiglietto ricevuto"
+      winner-count: "&7Vincitori: &e{count}"
+      limit: "&7Biglietti per giocatore: &e{count}"
+      price: "&7Prezzo: &6{amount}"
+      not-ready: "&cLa lotteria non è disponibile."
+      account-missing: "&cAccount del sito non trovato."
+      closed: "&cLa vendita dei biglietti è terminata."
+      price-changed: "&cIl prezzo è cambiato. Riapri la lotteria."
+      insufficient: "&cCrediti insufficienti."
+      ticket-limit: "&cHai raggiunto il limite di biglietti."
+      free-today: "&cHai già ricevuto il biglietto gratuito di oggi."
+      disabled: "&cLa lotteria è disattivata."
+      login: "&cAccedi per partecipare."
     meta:
       display-name: '&f&lItalian'
       description:
@@ -22130,6 +22402,40 @@ languages:
             role: '&7Ruolo: &f{role}'
           title: '&8Membri - {name}'
   ja_JP:
+    lottery:
+      menu: '&e抽選'
+      free: '&a無料チケット'
+      paid: '&6有料チケット'
+      tickets: '&bマイチケット'
+      previous: '&e前へ'
+      next: '&e次へ'
+      loading: '&7読み込み中…'
+      empty: '&7まだ記録がありません。'
+      ticket-label: '&7チケット'
+      prize-label: '&7景品'
+      open-list: '&e一覧を開く'
+      feed-error: '&c一覧を読み込めませんでした。'
+      date-label: '&7日付'
+      winners: "&6獲得した賞品"
+      back: "&e戻る"
+      all-servers: "&e全サーバー"
+      open-server: "&eクリックして抽選一覧を表示します。"
+      review: "&eクリックして続行します。"
+      confirm: "&eチケットを確認"
+      join: "&a抽選に参加"
+      received: "&aチケットを取得しました"
+      winner-count: "&7当選者数: &e{count}"
+      limit: "&7プレイヤーごとの枚数: &e{count}"
+      price: "&7価格: &6{amount}"
+      not-ready: "&c抽選は現在利用できません。"
+      account-missing: "&cサイトのアカウントが見つかりません。"
+      closed: "&cチケットの受付は終了しました。"
+      price-changed: "&c価格が変更されました。抽選を開き直してください。"
+      insufficient: "&cクレジットが足りません。"
+      ticket-limit: "&cチケットの上限に達しました。"
+      free-today: "&c今日の無料チケットは取得済みです。"
+      disabled: "&c抽選は無効です。"
+      login: "&c抽選に参加するにはログインしてください。"
     meta:
       display-name: '&f&lJapanese'
       description:
@@ -24854,6 +25160,40 @@ languages:
             role: '&7役割: &f{role}'
           title: '&8メンバー - {name}'
   nb_NO:
+    lottery:
+      menu: '&eLotteri'
+      free: '&aGratis lodd'
+      paid: '&6Betalt lodd'
+      tickets: '&bMine lodd'
+      previous: '&eForrige'
+      next: '&eNeste'
+      loading: '&7Laster…'
+      empty: '&7Ingen oppføringer ennå.'
+      ticket-label: '&7Lodd'
+      prize-label: '&7Premie'
+      open-list: '&eÅpne listen'
+      feed-error: '&cKunne ikke laste listen.'
+      date-label: '&7Dato'
+      winners: "&6Mine gevinster"
+      back: "&eTilbake"
+      all-servers: "&eAlle servere"
+      open-server: "&eKlikk for å se lotteriene."
+      review: "&eKlikk for å fortsette."
+      confirm: "&eBekreft lodd"
+      join: "&aDelta i lotteriet"
+      received: "&aLodd mottatt"
+      winner-count: "&7Vinnere: &e{count}"
+      limit: "&7Lodd per spiller: &e{count}"
+      price: "&7Pris: &6{amount}"
+      not-ready: "&cLotteriet er ikke tilgjengelig."
+      account-missing: "&cNettstedskontoen ble ikke funnet."
+      closed: "&cLoddsalget er avsluttet."
+      price-changed: "&cPrisen har endret seg. Åpne lotteriet på nytt."
+      insufficient: "&cFor få kreditter."
+      ticket-limit: "&cDu har nådd grensen for antall lodd."
+      free-today: "&cDu har allerede hentet dagens gratislodd."
+      disabled: "&cLotteriet er deaktivert."
+      login: "&cLogg inn for å delta."
     meta:
       display-name: '&f&lNorwegian'
       description:
@@ -27578,6 +27918,40 @@ languages:
             role: '&7Rolle: &f{role}'
           title: '&8Medlemmer – {name}'
   nl_NL:
+    lottery:
+      menu: '&eLoterij'
+      free: '&aGratis lot'
+      paid: '&6Betaald lot'
+      tickets: '&bMijn loten'
+      previous: '&eVorige'
+      next: '&eVolgende'
+      loading: '&7Laden…'
+      empty: '&7Nog geen records.'
+      ticket-label: '&7Lot'
+      prize-label: '&7Prijs'
+      open-list: '&eLijst openen'
+      feed-error: '&cDe lijst kon niet worden geladen.'
+      date-label: '&7Datum'
+      winners: "&6Mijn prijzen"
+      back: "&eTerug"
+      all-servers: "&eAlle servers"
+      open-server: "&eKlik om loterijen te bekijken."
+      review: "&eKlik om verder te gaan."
+      confirm: "&eLot bevestigen"
+      join: "&aMeedoen aan de loterij"
+      received: "&aLot ontvangen"
+      winner-count: "&7Winnaars: &e{count}"
+      limit: "&7Loten per speler: &e{count}"
+      price: "&7Prijs: &6{amount}"
+      not-ready: "&cDe loterij is niet beschikbaar."
+      account-missing: "&cJe websiteaccount is niet gevonden."
+      closed: "&cDe verkoop van loten is gesloten."
+      price-changed: "&cDe prijs is gewijzigd. Open de loterij opnieuw."
+      insufficient: "&cOnvoldoende credits."
+      ticket-limit: "&cJe hebt de lotenlimiet bereikt."
+      free-today: "&cJe hebt het gratis lot van vandaag al opgehaald."
+      disabled: "&cDe loterij is uitgeschakeld."
+      login: "&cLog in om mee te doen."
     meta:
       display-name: '&f&lDutch'
       description:
@@ -30302,6 +30676,40 @@ languages:
             role: '&7Rol: &f{role}'
           title: '&8Leden - {name}'
   pl_PL:
+    lottery:
+      menu: '&eLoteria'
+      free: '&aDarmowy los'
+      paid: '&6Płatny los'
+      tickets: '&bMoje losy'
+      previous: '&ePoprzednia'
+      next: '&eNastępna'
+      loading: '&7Wczytywanie…'
+      empty: '&7Brak wpisów.'
+      ticket-label: '&7Los'
+      prize-label: '&7Nagroda'
+      open-list: '&eOtwórz listę'
+      feed-error: '&cNie udało się wczytać listy.'
+      date-label: '&7Data'
+      winners: "&6Moje wygrane"
+      back: "&eWstecz"
+      all-servers: "&eWszystkie serwery"
+      open-server: "&eKliknij, aby zobaczyć loterie."
+      review: "&eKliknij, aby kontynuować."
+      confirm: "&ePotwierdź los"
+      join: "&aWeź udział w loterii"
+      received: "&aLos odebrany"
+      winner-count: "&7Zwycięzcy: &e{count}"
+      limit: "&7Losy na gracza: &e{count}"
+      price: "&7Cena: &6{amount}"
+      not-ready: "&cLoteria jest niedostępna."
+      account-missing: "&cNie znaleziono konta na stronie."
+      closed: "&cSprzedaż losów została zakończona."
+      price-changed: "&cCena losu się zmieniła. Otwórz loterię ponownie."
+      insufficient: "&cZa mało kredytów."
+      ticket-limit: "&cOsiągnięto limit losów."
+      free-today: "&cDzisiejszy darmowy los został już odebrany."
+      disabled: "&cLoteria jest wyłączona."
+      login: "&cZaloguj się, aby wziąć udział."
     meta:
       display-name: '&f&lPolish'
       description:
@@ -33026,6 +33434,40 @@ languages:
             role: '&7Rola: &f{role}'
           title: '&8Członkowie – {name}'
   pt_BR:
+    lottery:
+      menu: '&eSorteio'
+      free: '&aBilhete gratuito'
+      paid: '&6Bilhete pago'
+      tickets: '&bMeus bilhetes'
+      previous: '&eAnterior'
+      next: '&ePróxima'
+      loading: '&7Carregando…'
+      empty: '&7Ainda não há registros.'
+      ticket-label: '&7Bilhete'
+      prize-label: '&7Prêmio'
+      open-list: '&eAbrir lista'
+      feed-error: '&cNão foi possível carregar a lista.'
+      date-label: '&7Data'
+      winners: "&6Meus prêmios"
+      back: "&eVoltar"
+      all-servers: "&eTodos os servidores"
+      open-server: "&eClique para ver as loterias."
+      review: "&eClique para continuar."
+      confirm: "&eConfirmar bilhete"
+      join: "&aParticipar da loteria"
+      received: "&aBilhete recebido"
+      winner-count: "&7Ganhadores: &e{count}"
+      limit: "&7Bilhetes por jogador: &e{count}"
+      price: "&7Preço: &6{amount}"
+      not-ready: "&cA loteria está indisponível."
+      account-missing: "&cNão foi possível encontrar a conta do site."
+      closed: "&cA venda de bilhetes terminou."
+      price-changed: "&cO preço mudou. Abra a loteria novamente."
+      insufficient: "&cCréditos insuficientes."
+      ticket-limit: "&cVocê atingiu o limite de bilhetes."
+      free-today: "&cVocê já resgatou o bilhete grátis de hoje."
+      disabled: "&cA loteria está desativada."
+      login: "&cEntre na sua conta para participar."
     meta:
       display-name: '&f&lPortuguese (BR)'
       description:
@@ -35750,6 +36192,40 @@ languages:
             role: '&7Função: &f{role}'
           title: '&8Membros - {name}'
   ro_RO:
+    lottery:
+      menu: '&eLoterie'
+      free: '&aBilet gratuit'
+      paid: '&6Bilet plătit'
+      tickets: '&bBiletele mele'
+      previous: '&eÎnapoi'
+      next: '&eÎnainte'
+      loading: '&7Se încarcă…'
+      empty: '&7Încă nu există înregistrări.'
+      ticket-label: '&7Bilet'
+      prize-label: '&7Premiu'
+      open-list: '&eDeschide lista'
+      feed-error: '&cLista nu a putut fi încărcată.'
+      date-label: '&7Data'
+      winners: "&6Câștigurile mele"
+      back: "&eÎnapoi"
+      all-servers: "&eToate serverele"
+      open-server: "&eApasă pentru a vedea loteriile."
+      review: "&eApasă pentru a continua."
+      confirm: "&eConfirmă biletul"
+      join: "&aParticipă la loterie"
+      received: "&aBilet primit"
+      winner-count: "&7Câștigători: &e{count}"
+      limit: "&7Bilete per jucător: &e{count}"
+      price: "&7Preț: &6{amount}"
+      not-ready: "&cLoteria nu este disponibilă."
+      account-missing: "&cContul de pe site nu a fost găsit."
+      closed: "&cVânzarea biletelor s-a încheiat."
+      price-changed: "&cPrețul s-a schimbat. Deschide din nou loteria."
+      insufficient: "&cCredite insuficiente."
+      ticket-limit: "&cAi atins limita de bilete."
+      free-today: "&cAi revendicat deja biletul gratuit de azi."
+      disabled: "&cLoteria este dezactivată."
+      login: "&cConectează-te pentru a participa."
     meta:
       display-name: '&f&lRomanian'
       description:
@@ -38474,6 +38950,40 @@ languages:
             role: '[[PH_0]]]Rol: &f{role}'
           title: '[[PH_0]]]Membri - {name}'
   ru_RU:
+    lottery:
+      menu: '&eЛотерея'
+      free: '&aБесплатный билет'
+      paid: '&6Платный билет'
+      tickets: '&bМои билеты'
+      previous: '&eНазад'
+      next: '&eДалее'
+      loading: '&7Загрузка…'
+      empty: '&7Записей пока нет.'
+      ticket-label: '&7Билет'
+      prize-label: '&7Приз'
+      open-list: '&eОткрыть список'
+      feed-error: '&cНе удалось загрузить список.'
+      date-label: '&7Дата'
+      winners: "&6Мои выигрыши"
+      back: "&eНазад"
+      all-servers: "&eВсе серверы"
+      open-server: "&eНажмите, чтобы увидеть лотереи."
+      review: "&eНажмите, чтобы продолжить."
+      confirm: "&eПодтвердить билет"
+      join: "&aУчаствовать в лотерее"
+      received: "&aБилет получен"
+      winner-count: "&7Победители: &e{count}"
+      limit: "&7Билеты на игрока: &e{count}"
+      price: "&7Цена: &6{amount}"
+      not-ready: "&cЛотерея недоступна."
+      account-missing: "&cАккаунт на сайте не найден."
+      closed: "&cПродажа билетов завершена."
+      price-changed: "&cЦена изменилась. Откройте лотерею снова."
+      insufficient: "&cНедостаточно кредитов."
+      ticket-limit: "&cДостигнут лимит билетов."
+      free-today: "&cВы уже получили бесплатный билет за сегодня."
+      disabled: "&cЛотерея отключена."
+      login: "&cВойдите в аккаунт, чтобы участвовать."
     meta:
       display-name: '&f&lRussian'
       description:
@@ -41198,6 +41708,40 @@ languages:
             role: '&7Роль: &f{role}'
           title: '&8Участники – {name}'
   sv_SE:
+    lottery:
+      menu: '&eLotteri'
+      free: '&aGratis lott'
+      paid: '&6Betald lott'
+      tickets: '&bMina lotter'
+      previous: '&eFöregående'
+      next: '&eNästa'
+      loading: '&7Läser in…'
+      empty: '&7Det finns inga poster än.'
+      ticket-label: '&7Lott'
+      prize-label: '&7Pris'
+      open-list: '&eÖppna listan'
+      feed-error: '&cDet gick inte att läsa in listan.'
+      date-label: '&7Datum'
+      winners: "&6Mina vinster"
+      back: "&eTillbaka"
+      all-servers: "&eAlla servrar"
+      open-server: "&eKlicka för att visa lotterierna."
+      review: "&eKlicka för att fortsätta."
+      confirm: "&eBekräfta lott"
+      join: "&aDelta i lotteriet"
+      received: "&aLott mottagen"
+      winner-count: "&7Vinnare: &e{count}"
+      limit: "&7Lotter per spelare: &e{count}"
+      price: "&7Pris: &6{amount}"
+      not-ready: "&cLotteriet är inte tillgängligt."
+      account-missing: "&cWebbkontot hittades inte."
+      closed: "&cLottförsäljningen är avslutad."
+      price-changed: "&cPriset har ändrats. Öppna lotteriet på nytt."
+      insufficient: "&cInte tillräckligt med krediter."
+      ticket-limit: "&cDu har nått lottgränsen."
+      free-today: "&cDu har redan hämtat dagens gratislott."
+      disabled: "&cLotteriet är inaktiverat."
+      login: "&cLogga in för att delta."
     meta:
       display-name: '&f&lSwedish'
       description:
@@ -43922,6 +44466,40 @@ languages:
             role: '&7Roll: &f{role}'
           title: '&8Medlemmar – {name}'
   tr_TR:
+    lottery:
+      menu: '&ePiyango'
+      free: '&aÜcretsiz Bilet'
+      paid: '&6Ücretli Bilet'
+      tickets: '&bBiletlerim'
+      disabled: '&cPiyango kapalı.'
+      login: '&cPiyangoyu kullanmak için giriş yap.'
+      previous: '&eÖnceki'
+      next: '&eSonraki'
+      loading: '&7Yükleniyor…'
+      empty: '&7Henüz kayıt yok.'
+      ticket-label: '&7Bilet'
+      prize-label: '&7Ödül'
+      open-list: '&eListeyi aç'
+      feed-error: '&cListe yüklenemedi.'
+      date-label: '&7Tarih'
+      winners: "&6Kazandıklarım"
+      back: "&eGeri"
+      all-servers: "&eTüm sunucular"
+      open-server: "&ePiyangoları görmek için tıkla."
+      review: "&eDevam etmek için tıkla."
+      confirm: "&eBileti onayla"
+      join: "&aPiyangoya katıl"
+      received: "&aBilet alındı"
+      winner-count: "&7Kazanan sayısı: &e{count}"
+      limit: "&7Oyuncu başına bilet: &e{count}"
+      price: "&7Fiyat: &6{amount}"
+      not-ready: "&cPiyango şu an kullanılamıyor."
+      account-missing: "&cSite hesabın bulunamadı."
+      closed: "&cBilet alımı kapandı."
+      price-changed: "&cBilet fiyatı değişti. Piyangoyu yeniden aç."
+      insufficient: "&cKredin yetersiz."
+      ticket-limit: "&cBilet limitine ulaştın."
+      free-today: "&cBugünkü ücretsiz biletini aldın."
     meta:
       display-name: '&f&lTurkish'
       description:
@@ -47088,6 +47666,40 @@ languages:
             role: '&7Rol: &f{role}'
           title: '&8Üyeler - {name}'
   vi_VN:
+    lottery:
+      menu: '&eXổ số'
+      free: '&aVé miễn phí'
+      paid: '&6Vé trả phí'
+      tickets: '&bVé của tôi'
+      previous: '&eTrước'
+      next: '&eSau'
+      loading: '&7Đang tải…'
+      empty: '&7Chưa có bản ghi.'
+      ticket-label: '&7Vé'
+      prize-label: '&7Giải thưởng'
+      open-list: '&eMở danh sách'
+      feed-error: '&cKhông tải được danh sách.'
+      date-label: '&7Ngày'
+      winners: "&6Phần thưởng của tôi"
+      back: "&eQuay lại"
+      all-servers: "&eTất cả máy chủ"
+      open-server: "&eBấm để xem các đợt xổ số."
+      review: "&eBấm để tiếp tục."
+      confirm: "&eXác nhận vé"
+      join: "&aTham gia xổ số"
+      received: "&aĐã nhận vé"
+      winner-count: "&7Người thắng: &e{count}"
+      limit: "&7Vé mỗi người chơi: &e{count}"
+      price: "&7Giá: &6{amount}"
+      not-ready: "&cXổ số hiện không khả dụng."
+      account-missing: "&cKhông tìm thấy tài khoản trang web."
+      closed: "&cĐã ngừng bán vé."
+      price-changed: "&cGiá vé đã thay đổi. Hãy mở lại xổ số."
+      insufficient: "&cKhông đủ tín dụng."
+      ticket-limit: "&cBạn đã đạt giới hạn vé."
+      free-today: "&cBạn đã nhận vé miễn phí hôm nay."
+      disabled: "&cXổ số đã bị tắt."
+      login: "&cHãy đăng nhập để tham gia."
     meta:
       display-name: '&f&lVietnamese'
       description:
@@ -49812,6 +50424,40 @@ languages:
             role: '&7Vai trò: &f{role}'
           title: '&8Thành viên - {name}'
   zh_CN:
+    lottery:
+      menu: '&e抽奖'
+      free: '&a免费奖券'
+      paid: '&6付费奖券'
+      tickets: '&b我的奖券'
+      previous: '&e上一页'
+      next: '&e下一页'
+      loading: '&7加载中…'
+      empty: '&7暂无记录。'
+      ticket-label: '&7奖券'
+      prize-label: '&7奖品'
+      open-list: '&e打开列表'
+      feed-error: '&c无法加载列表。'
+      date-label: '&7日期'
+      winners: "&6我的奖品"
+      back: "&e返回"
+      all-servers: "&e所有服务器"
+      open-server: "&e点击查看抽奖活动。"
+      review: "&e点击继续。"
+      confirm: "&e确认彩票"
+      join: "&a参加抽奖"
+      received: "&a已获得彩票"
+      winner-count: "&7中奖人数: &e{count}"
+      limit: "&7每位玩家的票数: &e{count}"
+      price: "&7价格: &6{amount}"
+      not-ready: "&c抽奖暂不可用。"
+      account-missing: "&c找不到网站账户。"
+      closed: "&c售票已结束。"
+      price-changed: "&c票价已更改，请重新打开抽奖。"
+      insufficient: "&c积分不足。"
+      ticket-limit: "&c已达到购票上限。"
+      free-today: "&c你已领取今天的免费彩票。"
+      disabled: "&c抽奖已停用。"
+      login: "&c请登录后参加抽奖。"
     meta:
       display-name: '&f&lChinese (Simplified)'
       description:

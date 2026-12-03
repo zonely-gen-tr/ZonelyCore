@@ -25,6 +25,7 @@ node_modules/
 .env.*
 !.env.example
 *.sql
+!/src/main/resources/lottery-schema.sql
 *.sql.gz
 Thumbs.db
 .DS_Store

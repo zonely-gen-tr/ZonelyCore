@@ -504,6 +504,8 @@ public final class LobbyNPCManager implements Listener {
   }
 
   public enum NPCType {
+    LOTTERY("lottery", "&eLottery", "VILLAGER", "PLAINS:LIBRARIAN",
+      ImmutableList.of("&eLottery", "&7Click to open"), player -> player.performCommand("lottery")),
     WEB_PROFILE("web-profile", "&bWeb Profile", "VILLAGER", "PLAINS:LIBRARIAN",
       ImmutableList.of("&fWeb Profile", "&7Click to open"),
       player -> { Profile pr = Profile.getProfile(player.getName()); if (pr != null) new MenuProfile(pr); }),

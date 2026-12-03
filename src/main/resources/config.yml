@@ -34,6 +34,13 @@ modules:
   auth: false
   launcher-auth: false
   esports: true
+  lottery: false
+
+lottery:
+  # Optional full URL for the {url} placeholder in Discord messages.
+  web-url: ""
+  # Enable after the website's shared lottery schema is installed.
+  shared-database: false
 
 # Support module settings
 support:
