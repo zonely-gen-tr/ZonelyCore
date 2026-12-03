@@ -141,7 +141,7 @@ Use these placeholders in scoreboards, menus and hologram plugins. In recent-cre
 
 Some match statistics are specific to the player. Replace `<TAG>` with the club tag.
 
-
+</details>
 </details>
 
 ## Placeholders and developer API
