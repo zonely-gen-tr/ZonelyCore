@@ -1,5 +1,12 @@
 # Değişiklik geçmişi
 
+## 5.1.0 — 3 December 2026
+
+- Added the opt-in `/lottery` menu with server selection, live countdowns, ticket confirmation, credits and personal results.
+- Added shared MySQL/MariaDB support for free and paid tickets, draw results and separate Discord event queues.
+- Added lottery strings for all 19 supported languages.
+- Updated the project homepage and feature graphics in English.
+
 ## 5.0.1 — 11 Ekim 2026
 
 - `/zc` ve bazı menülerin ilk açılışındaki gecikme giderildi.

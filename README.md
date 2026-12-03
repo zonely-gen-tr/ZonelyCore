@@ -50,8 +50,8 @@ Test environment: **Paper 1.20.4 · Java 21 · ProtocolLib 5.4.0 · PlaceholderA
 | `/zc npc remove <type> [id]` | Remove a lobby NPC. |
 | `/zc hologram lastcredits [id]` | Create a recent-credit hologram. |
 | `/webprofile` | Open a player profile. |
-| `/store` · `/magaza` · `/zonelystore` | Open the store. |
-| `/lottery` · `/piyango` | Browse server lotteries, get tickets and view your winnings when the module is enabled. |
+| `/store` | Open the store. |
+| `/lottery` | Browse server lotteries, get tickets and view your winnings when the module is enabled. |
 | `/credit [player]` | Check a credit balance. |
 | `/credit set/add/remove <player> <amount>` | Manage credits. |
 | `/creditvoucher <player> <amount>` | Create a credit voucher. |
