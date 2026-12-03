@@ -17,7 +17,7 @@ Connect your Minecraft server to your Zonely website and manage your store, acco
 
 ![19 languages](docs/assets/zonelycore-languages.svg)
 
-The default language is `tr_TR`. Configure languages and messages in `languages.yml`.
+New installations default to English (`en_US`). Configure languages and messages in `languages.yml`.
 
 ## Installation
 
@@ -80,22 +80,22 @@ NPC types: `web-profile`, `auctions`, `last-credits`, `reports`, `deliveries`, `
 <summary>Placeholder reference</summary>
 
 
-Use these placeholders in scoreboards, menus and hologram plugins. In recent-credit placeholders, `<sıra>` is the record position, starting at `1`. Values may be empty when there is no matching record or active tournament.
+Use these placeholders in scoreboards, menus and hologram plugins. In recent-credit placeholders, `<position>` is the record position, starting at `1`. Values may be empty when there is no matching record or active tournament.
 
 ### General and credit areas
 
 | Placeholder | Value |
 | --- | --- |
-| `%ZonelyCore_cash%` | Credits bakiyesi. |
-| `%ZonelyCore_perm%` | Player role/grubu. |
-| `%ZonelyCore_playername%` | Shown player name. |
-| `%ZonelyCore_status_delivery%` | Expected time prize information. |
-| `%ZonelyCore_lastcredit_<sıra>%` | The player name of the corresponding record. |
-| `%ZonelyCore_lastcredit_<sıra>_display%` | Player and load amount. |
-| `%ZonelyCore_lastcredit_<sıra>_name%` | Player name. |
-| `%ZonelyCore_lastcredit_<sıra>_amount%` | Uploaded credit. |
-| `%ZonelyCore_lastcredit_<sıra>_date%` | Loading date. |
-| `%ZonelyCore_lastcredit_<sıra>_time%` | Loading time. |
+| `%ZonelyCore_cash%` | Credit balance. |
+| `%ZonelyCore_perm%` | Player role or group. |
+| `%ZonelyCore_playername%` | Player display name. |
+| `%ZonelyCore_status_delivery%` | Scheduled reward status. |
+| `%ZonelyCore_lastcredit_<position>%` | Player name for the top-up. |
+| `%ZonelyCore_lastcredit_<position>_display%` | Player and top-up amount. |
+| `%ZonelyCore_lastcredit_<position>_name%` | Player name. |
+| `%ZonelyCore_lastcredit_<position>_amount%` | Top-up amount. |
+| `%ZonelyCore_lastcredit_<position>_date%` | Top-up date. |
+| `%ZonelyCore_lastcredit_<position>_time%` | Top-up time. |
 
 <details>
 <summary>Tournament, Club and match placeholders</summary>
@@ -132,7 +132,7 @@ Use these placeholders in scoreboards, menus and hologram plugins. In recent-cre
 %zonely_match_clubkills_<TAG>%
 ```
 
-A part of match statistics is special to the player. In areas used with club tag `<TAG>` instead of written the label of the corresponding club.
+Some match statistics are specific to the player. Replace `<TAG>` with the club tag.
 
 
 </details>
